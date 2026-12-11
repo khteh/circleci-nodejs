@@ -1,13 +1,14 @@
-FROM node:25
+FROM node:26
 LABEL org.opencontainers.image.authors="Kok How, Teh <funcoolgeeek@gmail.com>"
-RUN apt update -y
-RUN DEBIAN_FRONTEND=noninteractive
-RUN apt install -y tzdata gnupg2 gnupg gnupg1 libimage-exiftool-perl software-properties-common redis-server sudo apt-transport-https git-lfs awscli libgtk-3-0 libgbm-dev libnotify-dev libgconf-2-4 libnss3 libxss1 libasound2 libxtst6 xauth xvfb  openssh-client git postgresql
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt update -y --fix-missing
+RUN apt upgrade -y
+RUN apt install -y --no-install-recommends tzdata gnupg2 gnupg libimage-exiftool-perl redis-server sudo apt-transport-https git-lfs awscli libgtk-4-1 libgbm-dev libnotify-dev libnss3 libxss1 libasound2 libxtst6 xauth xvfb  openssh-client git postgresql
 RUN rm -f /etc/localtime
 RUN ln -s /usr/share/zoneinfo/Asia/Singapore /etc/localtime
 RUN echo "Asia/Singapore" | tee /etc/timezone
 RUN dpkg-reconfigure --frontend noninteractive tzdata
-ENV DOCKER_CLIENT_VER=29.5.0
+ENV DOCKER_CLIENT_VER=29.10.2
 RUN curl -sL -o /tmp/docker-$DOCKER_CLIENT_VER.tgz https://download.docker.com/linux/static/stable/x86_64/docker-$DOCKER_CLIENT_VER.tgz
 RUN tar zxf /tmp/docker-$DOCKER_CLIENT_VER.tgz -C /tmp
 RUN mv /tmp/docker/* /usr/bin
