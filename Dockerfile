@@ -4,7 +4,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 RUN apt update -y --fix-missing
 RUN apt upgrade -y
 RUN apt install -y --no-install-recommends tzdata gnupg2 gnupg libimage-exiftool-perl redis-server sudo apt-transport-https git-lfs awscli libgtk-4-1 libgbm-dev libnotify-dev libnss3 libxss1 libasound2 libxtst6 xauth xvfb  openssh-client git postgresql
-RUN SUDO_FORCE_REMOVE=yes apt purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false
+RUN SUDO_FORCE_REMOVE=yes apt purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false '*-dev'
 RUN rm -rf /var/lib/apt/lists/*
 RUN rm -f /etc/localtime
 RUN ln -s /usr/share/zoneinfo/Asia/Singapore /etc/localtime
